@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Available Buses — TripWave{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <h1>Available Buses</h1>
+    <p>Find luxury, sleeper and AC buses for your journey.</p>
+</div>
+
+<div class="surface mb-4">
+    <form class="row g-3" method="GET" action="/buses">
+        <div class="col-md-5">
+            <label class="form-label">Search Route</label>
+            <div class="position-relative">
+                <i class="fa-solid fa-magnifying-glass position-absolute" style="left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+                <input type="text" class="form-control" name="search" placeholder="Example : Pune" style="padding-left:40px;" value="{{ request.args.get('search', '') }}">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Bus Type</label>
+            {% set selected_type = request.args.get('type', '') %}
+            <select class="form-select" name="type">
+                <option value="" {% if selected_type == '' %}selected{% endif %}>All Types</option>
+                <option value="AC" {% if selected_type == 'AC' %}selected{% endif %}>AC</option>
+                <option value="Non AC" {% if selected_type == 'Non AC' %}selected{% endif %}>Non AC</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Min Rating</label>
+            {% set selected_rating = request.args.get('rating', '') %}
+            <select class="form-select" name="rating">
+                <option value="" {% if selected_rating == '' %}selected{% endif %}>All</option>
+                <option value="4" {% if selected_rating == '4' %}selected{% endif %}>4★+</option>
+                <option value="3" {% if selected_rating == '3' %}selected{% endif %}>3★+</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-brand w-100"><i class="fa-solid fa-magnifying-glass me-2"></i>Search</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="surface" style="padding:22px;">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-sliders me-2 text-primary"></i>Filters</h5>
+            <ul class="list-unstyled mb-0">
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>AC / Non AC Buses</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Luxury Sleeper</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>4+ Rated Buses</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Affordable Prices</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Live Tracking</li>
+            </ul>
+        </div>
+
+        <div class="surface mt-3" style="padding:22px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;">
+            <i class="fa-solid fa-headset fa-2x mb-2"></i>
+            <h5 class="fw-bold" style="color:#fff;">Need Help?</h5>
+            <p class="small mb-0" style="color:rgba(255,255,255,0.9);">Call our 24/7 support for assistance with bookings.</p>
+        </div>
+    </div>
+
+    <div class="col-lg-9">
+        {% if buses|length == 0 %}
+        <div class="surface empty-state">
+            <i class="fa-solid fa-bus-simple"></i>
+            <h3>No buses found</h3>
+            <p>Try adjusting your search or filters.</p>
+            <a href="/buses" class="btn btn-brand mt-2"><i class="fa-solid fa-rotate-left me-2"></i>Reset Search</a>
+        </div>
+        {% endif %}
+
+        {% for b in buses %}
+        <div class="bus-card">
+            <div class="row align-items-center g-3">
+                <div class="col-md-2 text-center">
+                    <div class="feature-icon mx-auto" style="background:rgba(37,99,235,0.1);color:var(--primary);width:64px;height:64px;font-size:28px;">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="bus-name">{{ b.name }}</div>
+                    <div class="route"><i class="fa-solid fa-route me-1"></i>{{ b.route }}</div>
+                    <div class="mt-2">
+                        <span class="tag"><i class="fa-solid fa-snowflake"></i> {{ b.type }}</span>
+                        <span class="tag"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> {{ b.rating }}</span>
+                        <span class="tag"><i class="fa-solid fa-wifi"></i> WiFi</span>
+                        <span class="tag"><i class="fa-solid fa-plug"></i> Charging</span>
+                    </div>
+                    <div class="mt-2 text-muted small"><i class="fa-regular fa-clock me-1"></i><strong>Departure :</strong> {{ b.time }}</div>
+                    <div class="seats-left"><i class="fa-solid fa-couch me-1"></i>{{ b.seats }} seats left</div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="price">₹{{ b.price }}</div>
+                    <div class="text-muted small mb-2">per seat</div>
+                    <a href="/booking?route={{ b.route }}&bus={{ b.name }}&price={{ b.price }}" class="btn btn-brand w-100"><i class="fa-solid fa-ticket me-2"></i>Book Now</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

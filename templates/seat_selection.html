@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Quick Seat Selection — TripWave{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fa-solid fa-couch me-2 text-primary"></i>Quick Seat Selection</h1>
+    <p>Pick a seat from the simple grid below.</p>
+</div>
+
+<div class="surface text-center">
+    <div class="seat-screen mb-3"><i class="fa-solid fa-bus me-2"></i>FRONT</div>
+    <div class="bus-grid d-grid mx-auto" id="bus" style="grid-template-columns:repeat(4,64px);gap:14px;justify-content:center;"></div>
+
+    <div class="mt-4">
+        <span class="text-muted">Selected Seats: </span>
+        <strong id="selected">—</strong>
+    </div>
+
+    <button class="btn btn-brand mt-3" onclick="goToPayment()">
+        <i class="fa-solid fa-arrow-right me-2"></i>Proceed to Payment
+    </button>
+
+    <p class="text-muted small mt-3 mb-0"><i class="fa-solid fa-circle-info me-1"></i>Tip: For full booking experience use the <a href="/buses">Available Buses</a> page.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let selectedSeats = [];
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bus = document.getElementById("bus");
+    const selectedText = document.getElementById("selected");
+
+    for (let i = 1; i <= 20; i++) {
+
+        const seat = document.createElement("button");
+        seat.className = "seat";
+        seat.innerText = i;
+
+        seat.addEventListener("click", function () {
+
+            if (seat.classList.contains("selected")) {
+                seat.classList.remove("selected");
+                selectedSeats = selectedSeats.filter(s => s !== i);
+            } else {
+                seat.classList.add("selected");
+                selectedSeats.push(i);
+            }
+
+            selectedText.innerText = selectedSeats.length ? selectedSeats.join(", ") : "—";
+        });
+
+        bus.appendChild(seat);
+    }
+});
+
+function goToPayment() {
+
+    if (selectedSeats.length === 0) {
+        alert("Please select a seat");
+        return;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const route = urlParams.get("route");
+    const bus = urlParams.get("bus");
+    const price = urlParams.get("price");
+
+    if (!route || !bus || !price) {
+        alert("Missing trip details. Please pick a bus from the Available Buses page.");
+        window.location.href = "/buses";
+        return;
+    }
+
+    const perSeatPrice = parseInt(price || 0);
+    const totalPrice = perSeatPrice * selectedSeats.length;
+
+    window.location.href =
+        `/payment?route=${encodeURIComponent(route)}&bus=${encodeURIComponent(bus)}&seat=${selectedSeats.join(",")}&price=${totalPrice}`;
+}
+</script>
+{% endblock %}

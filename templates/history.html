@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Booking History — TripWave{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1><i class="fa-solid fa-ticket me-2 text-primary"></i>Your Booking History</h1>
+        <p>Review or cancel your past and upcoming bookings.</p>
+    </div>
+    <a href="/buses" class="btn btn-brand"><i class="fa-solid fa-plus me-2"></i>New Booking</a>
+</div>
+
+{% if bookings %}
+<div class="row g-3">
+    {% for b in bookings %}
+    <div class="col-md-6 col-lg-4">
+        <div class="booking-card h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="title"><i class="fa-solid fa-bus me-2 text-primary"></i>{{ b.bus_name }}</div>
+                    <div class="meta"><i class="fa-solid fa-route me-1"></i>{{ b.route }}</div>
+                </div>
+                <span class="tag"><i class="fa-solid fa-circle-check"></i> Confirmed</span>
+            </div>
+
+            <hr style="border-color:var(--border);">
+
+            <div class="detail-row"><span class="label"><i class="fa-solid fa-couch me-2"></i>Seat</span><span class="value">{{ b.seat_no }}</span></div>
+            <div class="detail-row"><span class="label"><i class="fa-solid fa-indian-rupee-sign me-2"></i>Price</span><span class="price-tag">₹{{ b.price }}</span></div>
+            <div class="detail-row"><span class="label"><i class="fa-regular fa-clock me-2"></i>Booked</span><span class="value">{{ b.booking_time.strftime('%d %b %Y, %H:%M') }}</span></div>
+
+            <a class="btn btn-outline-danger w-100 mt-3" href="/cancel-booking/{{ b.id }}" onclick="return confirm('Cancel this booking?');">
+                <i class="fa-solid fa-xmark me-2"></i>Cancel Booking
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="surface empty-state">
+    <i class="fa-solid fa-ticket"></i>
+    <h3>No bookings yet</h3>
+    <p>Start exploring buses and book your first trip.</p>
+    <a href="/buses" class="btn btn-brand mt-2"><i class="fa-solid fa-magnifying-glass me-2"></i>Browse Buses</a>
+</div>
+{% endif %}
+{% endblock %}

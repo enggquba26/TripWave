@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Payment — TripWave{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fa-solid fa-credit-card me-2 text-primary"></i>Payment</h1>
+    <p>Review your booking and complete the secure payment.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="surface">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-receipt me-2 text-primary"></i>Booking Summary</h4>
+            <div class="detail-row"><span class="label"><i class="fa-solid fa-route me-2"></i>Route</span><span class="value">{{ route }}</span></div>
+            <div class="detail-row"><span class="label"><i class="fa-solid fa-bus me-2"></i>Bus</span><span class="value">{{ bus }}</span></div>
+            <div class="detail-row"><span class="label"><i class="fa-solid fa-couch me-2"></i>Seats</span><span class="value">{{ seats | join(", ") }}</span></div>
+            <div class="detail-row"><span class="label"><i class="fa-solid fa-hashtag me-2"></i>Total Seats</span><span class="value">{{ seat_count }}</span></div>
+            <div class="detail-row"><span class="label"><i class="fa-solid fa-tag me-2"></i>Price / Seat</span><span class="value">₹{{ price_per_seat }}</span></div>
+
+            <div class="total-amount"><i class="fa-solid fa-indian-rupee-sign me-1"></i>{{ total_price }}</div>
+        </div>
+
+        <div class="surface mt-3" style="background:linear-gradient(135deg, var(--primary), var(--accent)); color:#fff;">
+            <div class="d-flex align-items-center gap-3">
+                <i class="fa-solid fa-shield-halved fa-2x"></i>
+                <div>
+                    <h6 class="fw-bold mb-1" style="color:#fff;">100% Secure Payment</h6>
+                    <small style="color:rgba(255,255,255,0.9);">Your card details are encrypted end-to-end.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="surface">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-lock me-2 text-success"></i>Payment Details</h4>
+
+            <div class="mb-3 d-flex flex-wrap gap-2">
+                <span class="tag"><i class="fa-brands fa-cc-visa fa-lg"></i> Visa</span>
+                <span class="tag"><i class="fa-brands fa-cc-mastercard fa-lg"></i> Mastercard</span>
+                <span class="tag"><i class="fa-brands fa-cc-amex fa-lg"></i> Amex</span>
+                <span class="tag"><i class="fa-solid fa-mobile-screen"></i> UPI</span>
+            </div>
+
+            <form onsubmit="event.preventDefault(); confirmPay();">
+                <div class="mb-3">
+                    <label class="form-label">Card Holder Name</label>
+                    <div class="form-icon-wrap position-relative">
+                        <i class="fa-solid fa-user position-absolute" style="left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+                        <input class="form-control" placeholder="Name on card" style="padding-left:40px;" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Card Number</label>
+                    <div class="form-icon-wrap position-relative">
+                        <i class="fa-solid fa-credit-card position-absolute" style="left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+                        <input class="form-control" placeholder="1234 5678 9012 3456" style="padding-left:40px;" maxlength="19" required>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Expiry Date</label>
+                        <div class="form-icon-wrap position-relative">
+                            <i class="fa-regular fa-calendar position-absolute" style="left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+                            <input class="form-control" placeholder="MM/YY" style="padding-left:40px;" maxlength="5" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">CVV</label>
+                        <div class="form-icon-wrap position-relative">
+                            <i class="fa-solid fa-lock position-absolute" style="left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+                            <input class="form-control" placeholder="•••" type="password" style="padding-left:40px;" maxlength="4" required>
+                        </div>
+                    </div>
+                </div>
+
+                <a id="payConfirm" href="/confirm-booking?route={{ route }}&seat={{ seats | join(',') }}&bus={{ bus }}&price={{ total_price }}" class="btn btn-brand w-100 mt-4">
+                    <i class="fa-solid fa-lock me-2"></i>Pay ₹{{ total_price }}
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function confirmPay() {
+    document.getElementById("payConfirm").click();
+}
+</script>
+{% endblock %}

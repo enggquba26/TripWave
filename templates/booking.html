@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Select Your Seat — TripWave{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1><i class="fa-solid fa-couch me-2 text-primary"></i>Select Your Seat</h1>
+        <p class="mb-0"><i class="fa-solid fa-route me-1"></i>{{ route }} &nbsp;•&nbsp; <i class="fa-solid fa-bus me-1"></i>{{ bus }} &nbsp;•&nbsp; <i class="fa-solid fa-tag me-1"></i>₹{{ price }} per seat</p>
+    </div>
+    <a href="/buses" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-2"></i>Back to Buses</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="seat-board">
+            <div class="bus-body">
+                <div class="bus-windshield">
+                    <i class="fa-solid fa-road"></i>
+                    <span>FRONT</span>
+                </div>
+
+                <div class="bus-cockpit">
+                    <div class="cockpit-door" title="Passenger Door">
+                        <i class="fa-solid fa-door-open"></i>
+                        <small>ENTRY</small>
+                    </div>
+                    <div class="cockpit-driver" title="Driver Seat">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <small>DRIVER</small>
+                    </div>
+                </div>
+
+                <div class="aisle-label"><i class="fa-solid fa-grip-lines-vertical"></i> AISLE</div>
+
+                <div class="seat-rows">
+                    <div class="seat-row">
+                        <button class="seat">1</button>
+                        <button class="seat">2</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat">3</button>
+                        <button class="seat booked">4</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat ladies">5</button>
+                        <button class="seat">6</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat">7</button>
+                        <button class="seat">8</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat booked">9</button>
+                        <button class="seat">10</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat ladies">11</button>
+                        <button class="seat">12</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat">13</button>
+                        <button class="seat">14</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat booked">15</button>
+                        <button class="seat">16</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat">17</button>
+                        <button class="seat">18</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat ladies">19</button>
+                        <button class="seat">20</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat">21</button>
+                        <button class="seat booked">22</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat">23</button>
+                        <button class="seat">24</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat">25</button>
+                        <button class="seat">26</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat ladies">27</button>
+                        <button class="seat">28</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat">29</button>
+                        <button class="seat booked">30</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat">31</button>
+                        <button class="seat">32</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat">33</button>
+                        <button class="seat">34</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat ladies">35</button>
+                        <button class="seat">36</button>
+                    </div>
+                    <div class="seat-row">
+                        <button class="seat">37</button>
+                        <button class="seat">38</button>
+                        <span class="aisle-gap"></span>
+                        <button class="seat booked">39</button>
+                        <button class="seat">40</button>
+                    </div>
+                </div>
+
+                <div class="back-label"><i class="fa-solid fa-grip-lines"></i> BACK ROW</div>
+                <div class="back-row">
+                    <button class="seat">41</button>
+                    <button class="seat">42</button>
+                    <button class="seat booked">43</button>
+                    <button class="seat">44</button>
+                    <button class="seat">45</button>
+                </div>
+
+                <div class="bus-rear">
+                    <i class="fa-solid fa-circle"></i>
+                    <span><i class="fa-solid fa-bus"></i> REAR</span>
+                    <i class="fa-solid fa-circle"></i>
+                </div>
+            </div>
+
+            <div class="seat-legend">
+                <div class="item"><div class="swatch" style="background:rgba(37,99,235,0.12);"></div>Available</div>
+                <div class="item"><div class="swatch" style="background:var(--success);"></div>Selected</div>
+                <div class="item"><div class="swatch" style="background:var(--danger);"></div>Booked</div>
+                <div class="item"><div class="swatch" style="background:var(--pink);"></div>Ladies Preferred</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="surface" style="position:sticky;top:calc(var(--navbar-h) + 20px);">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-receipt me-2 text-primary"></i>Trip Summary</h4>
+            <div class="detail-row"><span class="label">Route</span><span class="value">{{ route }}</span></div>
+            <div class="detail-row"><span class="label">Bus</span><span class="value">{{ bus }}</span></div>
+            <div class="detail-row"><span class="label">Selected Seats</span><span class="value" id="selectedSeats">—</span></div>
+            <div class="detail-row"><span class="label">Seat Count</span><span class="value" id="seatCount">0</span></div>
+            <div class="detail-row"><span class="label">Price / Seat</span><span class="value">₹{{ price }}</span></div>
+
+            <div class="total-amount"><i class="fa-solid fa-indian-rupee-sign me-1"></i><span id="totalPrice">0</span></div>
+
+            <button class="btn btn-brand w-100 mt-3" onclick="goToPayment()"><i class="fa-solid fa-arrow-right me-2"></i>Proceed to Payment</button>
+            <p class="text-muted small text-center mt-2 mb-0"><i class="fa-solid fa-lock me-1"></i>Your seats are reserved during checkout</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const ROUTE = {{ route | tojson }};
+const BUS   = {{ bus   | tojson }};
+const PRICE_PER_SEAT = parseInt({{ price | tojson }}) || 0;
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const seats = document.querySelectorAll(".seat");
+
+    seats.forEach(seat => {
+
+        if (
+            seat.classList.contains("booked") ||
+            seat.classList.contains("driver")
+        ) {
+            return;
+        }
+
+        seat.addEventListener("click", function () {
+            seat.classList.toggle("selected");
+            updateSummary();
+        });
+
+    });
+});
+
+function getSelectedSeats() {
+    const selected = [];
+    document.querySelectorAll(".seat.selected").forEach(s => {
+        selected.push(s.textContent.trim());
+    });
+    return selected;
+}
+
+function updateSummary() {
+    const selected = getSelectedSeats();
+    document.getElementById("selectedSeats").textContent = selected.length ? selected.join(", ") : "—";
+    document.getElementById("seatCount").textContent = selected.length;
+    document.getElementById("totalPrice").textContent = (PRICE_PER_SEAT * selected.length).toLocaleString("en-IN");
+}
+
+function goToPayment() {
+
+    const selected = getSelectedSeats();
+
+    if (selected.length === 0) {
+        alert("Please select at least one seat.");
+        return;
+    }
+
+    const totalPrice = PRICE_PER_SEAT * selected.length;
+
+    window.location.href =
+        `/payment?route=${encodeURIComponent(ROUTE)}&bus=${encodeURIComponent(BUS)}&seat=${selected.join(",")}&price=${totalPrice}`;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — TripWave{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1>Welcome back, {{ name }} <span>👋</span></h1>
+        <p>Manage your bookings, browse buses, and pick your favorite seat.</p>
+    </div>
+    <a href="/buses" class="btn btn-brand"><i class="fa-solid fa-magnifying-glass me-2"></i>Find Buses</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-route"></i></div>
+            <div>
+                <div class="value">{{ routes|length }}</div>
+                <div class="label">Popular Routes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(22,163,74,0.1);color:var(--success);"><i class="fa-solid fa-bus"></i></div>
+            <div>
+                <div class="value">{{ total_buses }}</div>
+                <div class="label">Available Buses</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+                <div class="value">100%</div>
+                <div class="label">Secure Bookings</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="surface">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h3 class="fw-bold mb-0"><i class="fa-solid fa-fire text-danger me-2"></i>Popular Routes</h3>
+        <span class="text-muted small">Click any route to find available buses</span>
+    </div>
+
+    <div class="row g-3">
+        {% for r in routes %}
+        <div class="col-md-6 col-lg-4">
+            <div class="bus-card h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="bus-name"><i class="fa-solid fa-location-arrow me-2 text-primary"></i>{{ r.route }}</div>
+                        <div class="route mt-2"><i class="fa-solid fa-bus me-1"></i>{{ r.bus_count }} bus{{ 'es' if r.bus_count > 1 else '' }} available</div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="tag"><i class="fa-solid fa-tag"></i> From ₹{{ r.min_price }}</span>
+                    <a href="/buses?search={{ r.route }}" class="btn btn-brand btn-sm"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

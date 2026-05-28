@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Signup — TripWave{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="text-center mb-3">
+            <h2>Create account</h2>
+            <p class="subtitle">Sign up to start booking buses in seconds</p>
+        </div>
+        <form method="POST" action="/signup">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <div class="form-icon-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input class="form-control" type="text" name="name" placeholder="Your full name" value="{{ name or '' }}" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <div class="form-icon-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input class="form-control" type="email" name="email" placeholder="you@example.com" value="{{ email or '' }}" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <div class="form-icon-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input class="form-control" type="password" name="password" placeholder="Create a password" minlength="6" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <div class="form-icon-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input class="form-control" type="password" name="confirm_password" placeholder="Re-enter password" minlength="6" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-brand w-100"><i class="fa-solid fa-user-plus me-2"></i>Create Account</button>
+        </form>
+        <div class="switch-link">
+            Already a member? <a href="/login">Sign in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

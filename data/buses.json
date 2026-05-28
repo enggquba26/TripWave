@@ -1,0 +1,40 @@
+[
+    { "name": "VRL Express",       "route": "Mumbai → Pune",       "time": "09:30 PM", "price": "800",  "seats": 25, "type": "AC",     "rating": "4.7" },
+    { "name": "Neeta Travels",     "route": "Mumbai → Pune",       "time": "08:00 PM", "price": "650",  "seats": 30, "type": "Non AC", "rating": "4.2" },
+    { "name": "Konduskar Travels", "route": "Mumbai → Pune",       "time": "10:30 PM", "price": "900",  "seats": 20, "type": "AC",     "rating": "4.5" },
+    { "name": "Shivneri Volvo",    "route": "Mumbai → Pune",       "time": "07:30 PM", "price": "1100", "seats": 18, "type": "AC",     "rating": "4.8" },
+    { "name": "Purple Bus",        "route": "Mumbai → Pune",       "time": "11:00 PM", "price": "750",  "seats": 22, "type": "AC",     "rating": "4.4" },
+
+    { "name": "SRS Travels",       "route": "Delhi → Jaipur",      "time": "08:00 PM", "price": "900",  "seats": 28, "type": "Non AC", "rating": "4.2" },
+    { "name": "Volvo Sleeper",     "route": "Delhi → Jaipur",      "time": "10:00 PM", "price": "1400", "seats": 15, "type": "AC",     "rating": "4.6" },
+    { "name": "RSRTC Deluxe",      "route": "Delhi → Jaipur",      "time": "06:30 PM", "price": "700",  "seats": 35, "type": "Non AC", "rating": "4.0" },
+    { "name": "Zingbus",           "route": "Delhi → Jaipur",      "time": "09:30 PM", "price": "1200", "seats": 20, "type": "AC",     "rating": "4.5" },
+
+    { "name": "IntrCity",          "route": "Pune → Bangalore",    "time": "11:00 PM", "price": "1500", "seats": 22, "type": "AC",     "rating": "4.3" },
+    { "name": "VRL Diamond",       "route": "Pune → Bangalore",    "time": "09:00 PM", "price": "1800", "seats": 18, "type": "AC",     "rating": "4.7" },
+    { "name": "SRS Sleeper",       "route": "Pune → Bangalore",    "time": "08:00 PM", "price": "1600", "seats": 20, "type": "AC",     "rating": "4.4" },
+    { "name": "Kallada Travels",   "route": "Pune → Bangalore",    "time": "10:00 PM", "price": "1700", "seats": 16, "type": "AC",     "rating": "4.5" },
+
+    { "name": "Shree Travels",     "route": "Hyderabad → Mumbai",  "time": "09:00 PM", "price": "1500", "seats": 20, "type": "AC",     "rating": "4.4" },
+    { "name": "Orange Volvo",      "route": "Hyderabad → Mumbai",  "time": "08:30 PM", "price": "1700", "seats": 18, "type": "AC",     "rating": "4.6" },
+    { "name": "Diwakar Travels",   "route": "Hyderabad → Mumbai",  "time": "10:00 PM", "price": "1400", "seats": 25, "type": "Non AC", "rating": "4.1" },
+
+    { "name": "KPN Travels",       "route": "Chennai → Bengaluru", "time": "06:00 AM", "price": "750",  "seats": 30, "type": "AC",     "rating": "4.3" },
+    { "name": "SETC Express",      "route": "Chennai → Bengaluru", "time": "08:00 AM", "price": "600",  "seats": 40, "type": "Non AC", "rating": "4.0" },
+    { "name": "Parveen Travels",   "route": "Chennai → Bengaluru", "time": "10:00 PM", "price": "900",  "seats": 24, "type": "AC",     "rating": "4.5" },
+
+    { "name": "Orange Travels",    "route": "Nagpur → Pune",       "time": "10:00 PM", "price": "1200", "seats": 22, "type": "AC",     "rating": "4.5" },
+    { "name": "Hans Travels",      "route": "Nagpur → Pune",       "time": "08:30 PM", "price": "1050", "seats": 28, "type": "Non AC", "rating": "4.2" },
+
+    { "name": "RedBus Express",    "route": "Goa → Pune",          "time": "07:30 PM", "price": "1000", "seats": 22, "type": "AC",     "rating": "4.6" },
+    { "name": "Paulo Travels",     "route": "Goa → Pune",          "time": "09:30 PM", "price": "1150", "seats": 18, "type": "AC",     "rating": "4.4" },
+
+    { "name": "Shrinath Travels",  "route": "Mumbai → Surat",      "time": "10:00 PM", "price": "750",  "seats": 25, "type": "AC",     "rating": "4.3" },
+    { "name": "Patel Tours",       "route": "Mumbai → Surat",      "time": "11:30 PM", "price": "650",  "seats": 30, "type": "Non AC", "rating": "4.0" },
+
+    { "name": "Royal Express",     "route": "Indore → Mumbai",     "time": "07:00 PM", "price": "1200", "seats": 22, "type": "AC",     "rating": "4.4" },
+    { "name": "Vishal Travels",    "route": "Indore → Mumbai",     "time": "09:00 PM", "price": "1050", "seats": 28, "type": "Non AC", "rating": "4.1" },
+
+    { "name": "National Express",  "route": "Bangalore → Chennai", "time": "06:45 PM", "price": "750",  "seats": 26, "type": "AC",     "rating": "4.3" },
+    { "name": "TSRTC Premium",     "route": "Bangalore → Chennai", "time": "08:30 PM", "price": "850",  "seats": 24, "type": "AC",     "rating": "4.2" }
+]

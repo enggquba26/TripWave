@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}TripWave — Travel Smarter{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <h1>Travel Smarter With <span>TripWave</span></h1>
+            <p>Book buses online with secure payments, live seat selection, and instant confirmation. Premium routes across India at unbeatable prices.</p>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <a href="/buses" class="btn btn-brand btn-lg"><i class="fa-solid fa-magnifying-glass me-2"></i>Find Buses</a>
+                {% if not current_user %}
+                <a href="/signup" class="btn btn-outline-secondary btn-lg"><i class="fa-solid fa-user-plus me-2"></i>Create Account</a>
+                {% else %}
+                <a href="/dashboard" class="btn btn-outline-secondary btn-lg"><i class="fa-solid fa-gauge-high me-2"></i>Go to Dashboard</a>
+                {% endif %}
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-4 text-muted">
+                <div><i class="fa-solid fa-shield-halved text-success me-2"></i>Secure Payments</div>
+                <div><i class="fa-solid fa-bolt text-warning me-2"></i>Instant Booking</div>
+                <div><i class="fa-solid fa-headset text-info me-2"></i>24/7 Support</div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop" alt="Bus on highway">
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Why Choose TripWave</h2>
+        <p class="text-muted">A modern booking experience designed for comfort and confidence.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-mouse-pointer"></i></div>
+                <h4>Easy Booking</h4>
+                <p>Search, compare and book your favourite bus in just a few clicks.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+                <h4>Secure Payments</h4>
+                <p>Encrypted transactions and trusted gateways keep your money safe.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-couch"></i></div>
+                <h4>Live Seat Selection</h4>
+                <p>Pick the exact seat you want with our real-time seat layout.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="surface text-center" style="background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;">
+        <h3 class="fw-bold mb-2" style="color:#fff;">Ready for your next journey?</h3>
+        <p class="mb-3" style="color:rgba(255,255,255,0.85);">Discover the cheapest and most comfortable buses today.</p>
+        <a href="/buses" class="btn btn-light btn-lg"><i class="fa-solid fa-bus me-2"></i>Browse Buses</a>
+    </div>
+</section>
+{% endblock %}
